@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Protest Resources 2026</title>
+  <style>
+    :root {
+      --bg-color: #f8f9fa;
+      --card-bg: #ffffff;
+      --text-color: #212529;
+      --text-muted: #6c757d;
+      --primary: #0d6efd;
+      --primary-hover: #0b5ed7;
+      --border-color: #dee2e6;
+      --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.5;
+      padding: 20px;
+    }
+
+    header {
+      max-width: 1200px;
+      margin: 0 auto 20px auto;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      color: #111;
+    }
+
+    header p {
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    /* Controls Section */
+    .controls {
+      max-width: 1200px;
+      margin: 0 auto 20px auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .search-input, .select-input {
+      padding: 10px 14px;
+      font-size: 1rem;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-input {
+      flex: 1 1 300px;
+      max-width: 500px;
+    }
+
+    .select-input {
+      flex: 0 1 180px;
+      background-color: #fff;
+    }
+
+    .search-input:focus, .select-input:focus {
+      border-color: var(--primary);
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      max-width: 1200px;
+      margin: 0 auto 25px auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 10px;
+    }
+
+    .tab-btn {
+      padding: 8px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      background: none;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      background-color: #e9ecef;
+      color: var(--text-color);
+    }
+
+    .tab-btn.active {
+      background-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Grid Layout */
+    .grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    /* Card Styling */
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-header {
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #000;
+      margin-bottom: 4px;
+    }
+
+    .card-badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .badge-city {
+      background-color: #e7f5ff;
+      color: #1971c2;
+    }
+
+    .badge-category {
+      background-color: #f3d9fa;
+      color: #9c36b5;
+    }
+
+    .badge-pay {
+      background-color: #e6fcf5;
+      color: #0ca678;
+    }
+
+    .card-body {
+      font-size: 0.9rem;
+      margin-bottom: 15px;
+      flex-grow: 1;
+    }
+
+    .card-body p {
+      margin-bottom: 8px;
+    }
+
+    .card-body strong {
+      color: #333;
+    }
+
+    .card-footer {
+      border-top: 1px solid var(--border-color);
+      padding-top: 10px;
+      font-size: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .card-footer a {
+      color: var(--primary);
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .card-footer a:hover {
+      text-decoration: underline;
+    }
+
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Student Protest Resources (2026)</h1>
+    <p>Centralized directory for Legal Aid, Medical Services, Mental Health, Community Care & Financial Assistance.</p>
+  </header>
+
+  <div class="controls">
+    <input type="text" id="searchInput" class="search-input" placeholder="Search by name, service, keywords...">
+    <select id="cityFilter" class="select-input">
+      <option value="ALL">All Cities</option>
+    </select>
+  </div>
+
+  <nav class="nav-tabs" id="categoryTabs">
+    <button class="tab-btn active" data-category="ALL">All Resources</button>
+    <button class="tab-btn" data-category="Legal">Legal Aid</button>
+    <button class="tab-btn" data-category="Medical">Emergency Medical</button>
+    <button class="tab-btn" data-category="Mental Health">Mental Health</button>
+    <button class="tab-btn" data-category="Community">Community Resources</button>
+    <button class="tab-btn" data-category="Financial">Financial Aid & NGOs</button>
+    <button class="tab-btn" data-category="Journalists">Journalists & Media</button>
+    <button class="tab-btn" data-category="Safe Spaces">Safe Spaces</button>
+  </nav>
+
+  <main class="grid" id="resourceGrid"></main>
+
+  <script>
+    // Compiled Resource Dataset
+    const resources = [
+      // --- COMMUNITY RESOURCES ---
+      { name: "Gurudwara Bangla Sahib / DSGMC", category: "Community", city: "Delhi", details: "Aid/Community Kitchen", address: "Guru Gobind Singh Bhawan, Gurdwara Rakab Ganj Sahib, New Delhi 110001", contact: "8826970690 / 9211452848 / 9827048238", link: "https://instagram.com/aashrayngo" },
+      { name: "Blue Tokai Coffee", category: "Community", city: "Delhi", details: "Safe Shelter and Free Water", address: "Janpath, Delhi", contact: "", link: "" },
+      { name: "Hemkunt Foundation", category: "Community", city: "Delhi", details: "Free Meals, Shelter, Essential Supplies", address: "On-Ground, Jantar Mantar", contact: "", link: "https://instagram.com/harteerathsingh" },
+      { name: "Gurudwara Rakab Ganj Sahib", category: "Community", city: "Delhi", details: "Aid/Community Kitchen", address: "Guru Gobind Singh Bhawan, Pandit Pant Marg, South Block, New Delhi 110001", contact: "", link: "" },
+      { name: "Sachkhand Foundation", category: "Community", city: "Delhi", details: "Free Meals, Shelter, Essential Supplies", address: "On-Ground, Jantar Mantar", contact: "", link: "" },
+      { name: "Kona Delhi", category: "Community", city: "Delhi", details: "Free Sandwiches", address: "On-Ground, Jantar Mantar", contact: "", link: "https://instagram.com/konadelhi" },
+      { name: "Hiya Dhawan", category: "Community", city: "Mohali", details: "Research, Organisation of information, communication and coordination", address: "", contact: "8448322893", link: "" },
+
+      // --- MEDICAL SERVICES ---
+      { name: "AAP Medical Response", category: "Medical", city: "Delhi", details: "Delhi-based Medical Response", address: "Delhi", contact: "8588833548", link: "" },
+      { name: "Body Talks Clinic", category: "Medical", city: "Delhi", details: "Basic medical aid (crepes, bandages, etc.) at Jantar Mantar", address: "Jantar Mantar, Delhi", contact: "9911988938", link: "" },
+      { name: "Dr. Anirudh Singh", category: "Medical", city: "Delhi", details: "Orthopaedics Resident, IRPGI & NRCH", address: "Basant Lane, Connaught Place (CP), New Delhi", contact: "7338234381 / 7895087922", link: "" },
+      { name: "Batul M", category: "Medical", city: "International", details: "Emergency Mental Health Services & Psychological First Aid", address: "Oman, Muscat", contact: "7850810877", email: "batmat786@gmail.com" },
+
+      // --- LEGAL ASSISTANCE ---
+      { name: "Nishant Gupta", category: "Legal", city: "Delhi", details: "Advocate", contact: "9999966244", email: "nishantgupta.adv@gmail.com" },
+      { name: "Oorjasvi Goswami", category: "Legal", city: "Delhi", details: "Advocate", contact: "9828081239", email: "porjasvi.gos1994@gmail.com" },
+      { name: "Teesta Mishra", category: "Legal", city: "Delhi", details: "Advocate", contact: "7355685408", email: "teestamishra98@gmail.com" },
+      { name: "Tanmay Gupta", category: "Legal", city: "Delhi", details: "Advocate", contact: "9399594096", email: "workmail.tanmaygupt" },
+      { name: "Narmisha Jain", category: "Legal", city: "Delhi", details: "Advocate-on-Record, Supreme Court", contact: "8076333599", email: "nnamisha.10@gmail.com" },
+      { name: "Simran Singh", category: "Legal", city: "Delhi", details: "Partner", contact: "8554925619", email: "mrsnlegals@gmail.com" },
+      { name: "Shivangi Bajpai", category: "Legal", city: "Delhi", details: "Advocate", contact: "8306098849", email: "97shivangibajpai@gmail.com" },
+      { name: "Mathew M. Philip", category: "Legal", city: "Delhi", details: "Advocate", contact: "8588002983", email: "mathewphilip.1994@gmail.com" },
+      { name: "Karan Dhalla", category: "Legal", city: "Delhi", details: "Advocate", contact: "7982434774", email: "karandhalla@gmail.com" },
+      { name: "Prashant Joshi", category: "Legal", city: "Delhi", details: "Advocate & Partner", contact: "8383941504", email: "adv.prashantioshi11@gmail.com" },
+      { name: "Akshya", category: "Legal", city: "Delhi", details: "Advocate", contact: "9891959904", email: "chambersofadv.akshya@gmail.com" },
+      { name: "Sai Shwet Choudhary", category: "Legal", city: "Delhi", details: "Advocate", contact: "9718252520", email: "godzickinfo0712@gmail.com" },
+      { name: "Nishchay Kapoor", category: "Legal", city: "Delhi", details: "Advocate", contact: "9910929353", email: "nishchay.kapoor@nmlo.in" },
+      { name: "Udita Singh", category: "Legal", city: "Delhi", details: "Advocate", contact: "8527870008", email: "adv.uditasingh@gmail.com" },
+      { name: "Ish Chawla", category: "Legal", city: "Delhi", details: "Lawyer", contact: "8630802075" },
+      { name: "Aeshna Salwan", category: "Legal", city: "Delhi", details: "Civil Law & Criminal Law Advocate", contact: "8527928428" },
+      { name: "Surbhi Soni", category: "Legal", city: "Delhi", details: "Advocate", contact: "9571095840", email: "surbhisoni2428@gmail.com" },
+      { name: "Shikhar Garg", category: "Legal", city: "Delhi", details: "Advocate", contact: "8800213827", email: "shikhargarg2909@gmail.com" },
+      { name: "Rishabh Kapur", category: "Legal", city: "Delhi", details: "Advocate-on-Record", contact: "7042181838", email: "mail@rishabhkapur.com" },
+      { name: "Malvi Dedhia", category: "Legal", city: "Delhi", details: "Criminal Advocate", contact: "8779473367", email: "advmalvidedhia@gmail.com" },
+      { name: "Surakshita Singh", category: "Legal", city: "Delhi", details: "IP Lawyer (Languages: Hindi, English)", email: "singhsurakshita@gmail.com", pay: "Pro Bono" },
+      { name: "Aditi Ladda", category: "Legal", city: "Delhi", details: "Criminal, Constitutional & Civil Lawyer (Hindi, English, Bangla)", contact: "7602672842", email: "aditiladda1504@gmail.com", pay: "Pro Bono" },
+      { name: "Arjun Sharma", category: "Legal", city: "Delhi", details: "Constitutional Law (Hindi, English, Bangla)", contact: "9560653625", email: "asharmawork1998@gmail.com", pay: "Pro Bono" },
+      { name: "Gantavya Vasisht", category: "Legal", city: "Delhi", details: "Civil & Criminal Law (Hindi, English)", contact: "9657372228", email: "vasishtgantavya@gmail.com", pay: "Subsidised" },
+      { name: "Pranjal Abrol", category: "Legal", city: "Delhi", details: "Constitutional & Civil Law (Hindi, English)", contact: "8222875696 / 9996475696", email: "pranjalabrol.09@gmail.com", pay: "Pro Bono" },
+      { name: "Aayomi Sharma", category: "Legal", city: "Delhi", details: "White Collar Crimes, Commercial Disputes (Hindi, English)", contact: "9811107483", pay: "Pro Bono" },
+      { name: "Srinivas", category: "Legal", city: "Delhi", details: "Civil & Criminal (English, Hindi, Telugu)", contact: "9899811018", email: "advocatesistasrinivas@gmail.com", pay: "Subsidised / Pro Bono" },
+      { name: "Madhumita Bagchi & Vikrant Khare", category: "Legal", city: "Delhi", details: "Civil/Commercial/Corporate (Hindi, English, Bangla)", contact: "9315407724 / 9657330630", email: "advmadhumitabagchi@gmail.com", pay: "Pro Bono" },
+      { name: "Adv. Srushty Kamble", category: "Legal", city: "Mumbai", details: "Lawyer (Hindi, English, Marathi)", contact: "9833510843", email: "adv.srushtykamble@gmail.com", pay: "Paid" },
+      { name: "Adv. Ravijaa Mehta & Bhagyesha Kurane", category: "Legal", city: "Mumbai", details: "Advocate", contact: "9730197530 / 9920143711", email: "ravijaamehta@gmail.com" },
+      { name: "Adv. Piyush Todkar", category: "Legal", city: "Mumbai", details: "Advocate", contact: "7057106423" },
+      { name: "Adv. Prathmesh Mandlik", category: "Legal", city: "Mumbai", details: "Advocate", contact: "9433967972" },
+      { name: "Adv. Srushti More", category: "Legal", city: "Mumbai", details: "Advocate", contact: "9021893547" },
+      { name: "Adv. Ganesh Pandit", category: "Legal", city: "Mumbai", details: "Advocate", contact: "9112451807" },
+      { name: "Adv. Manish Sharma", category: "Legal", city: "Chhattisgarh", details: "Advocate", contact: "8427447122", email: "manish@bettercallmanish.com" },
+      { name: "Mishika", category: "Legal", city: "Delhi", details: "Lawyer", contact: "9810187140", pay: "Pro Bono" },
+      { name: "Namita", category: "Legal", city: "Delhi", details: "Lawyer", contact: "8588950568", pay: "Pro Bono" },
+      { name: "Jeevika", category: "Legal", city: "Delhi", details: "Lawyer", contact: "9899572770", pay: "Pro Bono" },
+      { name: "Raghavi & Anupam Dwivedi", category: "Legal", city: "Delhi", details: "Advocate", contact: "8795859533 / 9172905062", pay: "Pro Bono" },
+
+      // --- MENTAL HEALTH ---
+      { name: "Sonali Dayal", category: "Mental Health", city: "Online", details: "Counselling Psychologist", contact: "9818679964", email: "thriversweb@gmail.com" },
+      { name: "Chippy Elizabeth J", category: "Mental Health", city: "Online", details: "Counselling Psychologist (English/Hindi/Malayalam)", contact: "9711162784", email: "chippyej@gmail.com" },
+      { name: "Simran Bagga", category: "Mental Health", city: "Delhi", details: "Counselling Psychologist (Hindi, English) - Online & Offline", link: "https://instagram.com/therapybysimranbagga", pay: "Free Sessions" },
+      { name: "Akshita Desore", category: "Mental Health", city: "Delhi", details: "Expressive Arts Therapist", contact: "8130796111", email: "desore.akshita@gmail.com", pay: "Pro Bono" },
+      { name: "Javeesha Taneja", category: "Mental Health", city: "Delhi", details: "Counselling, Queer & Neurodivergence Affirmative, Sexual Violence Survivor Care", contact: "8882667434", email: "Srgunmentalhealth@gmail.com", pay: "Pro Bono / Subsidised" },
+      { name: "Joanne Johnson", category: "Mental Health", city: "Online", details: "Counselling Psychology (English, Basic Hindi)", contact: "9889444436", email: "micannejohnson@gmail.com", pay: "Free Sessions" },
+      { name: "Nupur H", category: "Mental Health", city: "Online", details: "Adolescent Mental Health, Anxiety, Academic Pressure, Trauma, Gender & Sexuality", contact: "8169875355", email: "nupurh.therapy@gmail.com", pay: "Pro Bono / Subsidised" },
+      { name: "Pravaah Counselling", category: "Mental Health", city: "Mumbai", details: "Subsidised/Pro Bono One-time Crisis Management", email: "contact@pravaahtherapy.com" },
+      { name: "Muktaa Mental Health Helpline", category: "Mental Health", city: "Maharashtra", details: "Phone Helpline Support (Mon-Sat, 12 PM - 8 PM)", contact: "7887889882" },
+      { name: "Bona Colaco", category: "Mental Health", city: "Hyderabad", details: "Clinical Psychologist (Hindi, English, Telugu, Konkani)", contact: "7207770040", email: "colaco.bona@gmail.com", pay: "Pro Bono / Subsidised" },
+      { name: "Pause for Perspective", category: "Mental Health", city: "Online", details: "Support Group for Caste-Oppressed Individuals & Protest Support", contact: "+918248972331", link: "https://instagram.com/pauseforperspective", pay: "Pro Bono" },
+
+      // --- SAFE SPACES ---
+      { name: "Vyakta Space", category: "Safe Spaces", city: "Online", details: "Listening Circle (Protests / NEET related)", email: "vyaktaspace@gmail.com", pay: "Free" },
+      { name: "Vaasi Healthcare", category: "Safe Spaces", city: "Online", details: "Therapist facilitated support group (26th July 2026, 4:30 PM)", contact: "8867688682", pay: "Free / Pay as you wish" },
+      { name: "Agatsu Foundation", category: "Safe Spaces", city: "Mumbai", details: "Community Center & Clinic (Wed-Sun)", address: "51, Pali Village, Bandra (W), Mumbai - 50", contact: "+919004489010", email: "contact@agatsufoundation.org", pay: "Free" },
+      { name: "Children's Books for All", category: "Safe Spaces", city: "Online", details: "Listening Circle", link: "https://instagram.com/childrensbookforall", pay: "Free" },
+      { name: "Citta India / Hank Nun Institute", category: "Safe Spaces", city: "Online", details: "Online Support Group (Regular sessions)", pay: "Free" },
+
+      // --- FINANCIAL AID ---
+      { name: "Hemkunt Foundation", category: "Financial", city: "Gurugram", details: "Bank Transfer: HDFC Bank Ltd | IFSC: HDFC0002853 | A/C: 00442320003439", link: "https://hemkuntfoundation.com" },
+      { name: "Sachkhand Foundation", category: "Financial", city: "Delhi", details: "UPI: sachkhandfoundation0473@icici | Queries: 8287007747 / 8130528130 / 7838287670", contact: "8287007747" },
+      { name: "Warriors Without Cause NGO", category: "Financial", city: "Delhi", details: "UPI ID: warriorswithoutcause@okhdfcbank | Bank A/C: 50200070839175 | IFSC: HDFC0009629", contact: "9996501585" },
+      { name: "Aashraya Shelter of Hope Foundation", category: "Financial", city: "New Delhi", details: "UPI ID: aashrayngo@ptyes | Bank A/C: 159815151895 | IFSC: INDB0001023", contact: "9815151895 / 9815157865", link: "https://aashrayngo.co.in/contribute-now/" },
+      { name: "Aumana Foundation", category: "Financial", city: "Online", details: "UPI ID: MSAUMANAFOUNDATION.eazypay@icici" },
+      { name: "Rishit (Law Student Relief Drive)", category: "Financial", city: "New Delhi", details: "Gathering and driving supplies/sanitation to Jantar Mantar. Address: EA-105, Inderpuri, Pusa Road", contact: "8766375184", email: "rishitgulatibiz@oksbi" },
+
+      // --- JOURNALISTS & MEDIA ---
+      { name: "Scroll.in", category: "Journalists", city: "National", details: "Independent India news & breaking news", link: "https://scroll.in/contribute" },
+      { name: "Newslaundry", category: "Journalists", city: "National", details: "Political news, ground reporting & analysis", link: "https://www.newslaundry.com/subscription" },
+      { name: "The Quint", category: "Journalists", city: "National", details: "Independent India news, breaking news & opinion", link: "https://www.thequint.com/plan-selection" },
+      { name: "The Caravan", category: "Journalists", city: "National", details: "Politics and Culture investigative journal", link: "https://caravanmagazine.in/subscribe" },
+      { name: "Alt News", category: "Journalists", city: "National", details: "Fact-checking media organization", link: "https://www.altnews.in/" },
+      { name: "The Wire", category: "Journalists", city: "National", details: "Politics, Economics & Investigative reporting", link: "https://support.thewire.in/" },
+      { name: "Ravish Kumar", category: "Journalists", city: "National", details: "Independent National News Reporting", link: "https://www.youtube.com/@ravishkumar.official" },
+      { name: "Faye D'Souza", category: "Journalists", city: "National", details: "Independent Journalist", link: "https://www.instagram.com/fayedsouza/" },
+      { name: "Internet Freedom Foundation", category: "Journalists", city: "National", details: "Digital rights, civil liberties & privacy advocacy", link: "https://internetfreedom.in/donate/" }
+    ];
+
+    // State management
+    let currentCategory = "ALL";
+    let currentCity = "ALL";
+    let searchQuery = "";
+
+    // DOM Elements
+    const gridEl = document.getElementById("resourceGrid");
+    const searchInput = document.getElementById("searchInput");
+    const cityFilter = document.getElementById("cityFilter");
+    const categoryTabs = document.getElementById("categoryTabs");
+
+    // Populate City Dropdown Dynamically
+    function populateCities() {
+      const cities = new Set();
+      resources.forEach(r => {
+        if (r.city) cities.add(r.city.trim());
+      });
+
+      const sortedCities = Array.from(cities).sort();
+      sortedCities.forEach(city => {
+        const option = document.createElement("option");
+        option.value = city;
+        option.textContent = city;
+        cityFilter.appendChild(option);
+      });
+    }
+
+    // Render Cards
+    function renderCards() {
+      gridEl.innerHTML = "";
+
+      const filtered = resources.filter(res => {
+        const matchesCategory = (currentCategory === "ALL" || res.category === currentCategory);
+        const matchesCity = (currentCity === "ALL" || (res.city && res.city.toLowerCase() === currentCity.toLowerCase()));
+        
+        const textToSearch = `${res.name} ${res.details || ''} ${res.address || ''} ${res.city || ''} ${res.pay || ''}`.toLowerCase();
+        const matchesSearch = textToSearch.includes(searchQuery.toLowerCase());
+
+        return matchesCategory && matchesCity && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        gridEl.innerHTML = `<div class="no-results">No resources found matching your search criteria.</div>`;
+        return;
+      }
+
+      filtered.forEach(res => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        // Badges
+        let badgesHtml = `<span class="badge badge-category">${res.category}</span>`;
+        if (res.city) badgesHtml += `<span class="badge badge-city">${res.city}</span>`;
+        if (res.pay) badgesHtml += `<span class="badge badge-pay">${res.pay}</span>`;
+
+        // Footer links
+        let footerHtml = "";
+        if (res.contact) {
+          const firstPhone = res.contact.split('/')[0].replace(/[^0-9+]/g, '');
+          footerHtml += `<div><strong>Phone:</strong> <a href="tel:${firstPhone}">${res.contact}</a></div>`;
+        }
+        if (res.email) {
+          footerHtml += `<div><strong>Email:</strong> <a href="mailto:${res.email}">${res.email}</a></div>`;
+        }
+        if (res.link) {
+          footerHtml += `<div><strong>Link:</strong> <a href="${res.link}" target="_blank" rel="noopener">Visit Resource</a></div>`;
+        }
+
+        card.innerHTML = `
+          <div>
+            <div class="card-header">
+              <div class="card-badges">${badgesHtml}</div>
+              <h2 class="card-title">${res.name}</h2>
+            </div>
+            <div class="card-body">
+              ${res.details ? `<p>${res.details}</p>` : ''}
+              ${res.address ? `<p><strong>Address:</strong> ${res.address}</p>` : ''}
+            </div>
+          </div>
+          ${footerHtml ? `<div class="card-footer">${footerHtml}</div>` : ''}
+        `;
+
+        gridEl.appendChild(card);
+      });
+    }
+
+    // Event Listeners
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderCards();
+    });
+
+    cityFilter.addEventListener("change", (e) => {
+      currentCity = e.target.value;
+      renderCards();
+    });
+
+    categoryTabs.addEventListener("click", (e) => {
+      if (e.target.classList.contains("tab-btn")) {
+        document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+        e.target.classList.add("active");
+        currentCategory = e.target.getAttribute("data-category");
+        renderCards();
+      }
+    });
+
+    // Init
+    populateCities();
+    renderCards();
+  </script>
+</body>
+</html>
